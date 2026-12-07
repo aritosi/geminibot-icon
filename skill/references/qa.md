@@ -24,7 +24,7 @@ python3 scripts/svg_export.py out.svg --outdir preview --sizes 96,512 --formats 
 | Check | How | Pass |
 | --- | --- | --- |
 | renders, not blank | `qa_check` render std / coverage | std > 4, coverage > 2 % |
-| silhouette matches reference | IoU of foreground masks | ≥ 0.35 (portrait), ≥ 0.5 (trace) |
+| silhouette matches reference | IoU of foreground masks | ≥ 0.35 |
 | palette drift | nearest-colour delta | report; > 90 warns |
 | proportion | compare head/body bbox ratios to brief | ±10 % |
 | legibility | render at 24/96 px | face still readable |

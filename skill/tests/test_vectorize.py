@@ -31,32 +31,26 @@ class VectorizeTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_grid_mode_snaps_cells(self):
+        import vectorize
+        svg, report = vectorize.pixel_svg(Image.open(self.png), 6, False, 8)
+        self.assertEqual(report["grid"], 8)
+        self.assertIn("<title>Pixel vector</title>", svg)
+
     def test_pixel_mode_emits_rects(self):
         import vectorize
-        svg = vectorize.pixel_svg(Image.open(self.png), 6, keep_bg=False)
+        svg, _ = vectorize.pixel_svg(Image.open(self.png), 6, False, 0)
         root = ET.fromstring(svg)
         rects = [e for e in root.iter() if e.tag.endswith("rect")]
         self.assertGreater(len(rects), 10)
         self.assertIn('shape-rendering="crispEdges"', svg)
         self.assertNotIn("data:image", svg)
 
-    def test_trace_mode_layers_by_colour(self):
-        try:
-            import vtracer  # noqa: F401
-        except ImportError:
-            self.skipTest("vtracer not installed")
-        import vectorize
-        svg = vectorize.layer_by_colour(vectorize.trace(Image.open(self.png), "logo", 6))
-        root = ET.fromstring(svg)
-        self.assertTrue(any(e.tag.endswith("path") for e in root.iter()))
-        self.assertIn("<title>", svg)
-        self.assertIn('viewBox="0 0 64 64"', svg)
-
     def test_pixel_mode_drops_transparent(self):
         import vectorize
         rgba = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
         rgba.putpixel((4, 4), (255, 0, 0, 255))
-        svg = vectorize.pixel_svg(rgba, 2, keep_bg=False)
+        svg, _ = vectorize.pixel_svg(rgba, 2, False, 0)
         self.assertEqual(svg.count("<rect"), 1)
 
 

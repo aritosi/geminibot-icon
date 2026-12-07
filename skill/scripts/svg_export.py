@@ -56,7 +56,7 @@ def rasterize(svg: Path, out_png: Path, width: int, rasterizer: str) -> Path:
 
 
 def contact_sheet(images: list[Path], out: Path, cell: int = 320, gap: int = 12) -> None:
-    cols = min(4, max(1, len(images)))
+    cols = 3 if len(images) == 6 else min(4, max(1, len(images)))
     rows = (len(images) + cols - 1) // cols
     W = cols * cell + (cols + 1) * gap
     H = rows * cell + (rows + 1) * gap

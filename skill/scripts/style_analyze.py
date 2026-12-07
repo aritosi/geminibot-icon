@@ -119,25 +119,21 @@ def analyze_image(path: Path, colors: int) -> dict:
     except Exception:
         pass
 
-    flat = edge_density < 0.02
-    few_colors = len(palette) <= 8
-    is_pixel = bool(grid_pitch and (grid_pct or 0) < 6 and few_colors and edge_density > 0.004)
-    if is_pixel:
-        style = "pixel-art (crisp grid)"
-    elif few_colors and flat:
-        style = "flat illustration"
-    elif len(palette) <= 4 and flat:
-        style = "minimal line / monochrome"
-    elif unique_ratio > 0.35 and edge_density > 0.06:
-        style = "photographic / painterly (needs tracing or stylisation)"
+    palette_sizes = [4, 6, 8, 10, 12]
+    color_count = len([c for c in palette if c["share"] > 0.005])
+    suggested_colors = min([n for n in palette_sizes if n >= color_count] or [12])
+    if grid_pct and grid_pct < 6 and color_count <= 12:
+        readiness = "native pixel source — sample the existing grid"
+        suggested_grid = max(12, int(round(w / grid_pitch))) if grid_pitch else 16
+    elif color_count <= 8:
+        readiness = "flat source — quantise, then downscale to a sprite grid"
+        suggested_grid = 16
     else:
-        style = "stylised illustration"
+        readiness = "detailed source — reduce to 8-12 colours before downscaling"
+        suggested_grid = 16
 
-    mood = "balanced"
-    if float(sat[visible].mean()) > 0.55:
-        mood = "vivid"
-    elif float(sat[visible].mean()) < 0.18:
-        mood = "muted"
+    sat_mean = float(sat[visible].mean())
+    mood = "vivid" if sat_mean > 0.55 else ("muted" if sat_mean < 0.18 else "balanced")
 
     def far_from_bg(c: dict) -> bool:
         rgbc = rgb_arr(c["hex"])
@@ -167,7 +163,13 @@ def analyze_image(path: Path, colors: int) -> dict:
             "unique_color_ratio": round(unique_ratio, 3),
         },
         "grid": {"pitch_px": grid_pitch, "pitch_pct_width": grid_pct},
-        "assessment": {"style": style, "mood": mood, "flat": flat, "few_colors": few_colors},
+        "assessment": {
+            "pixel_readiness": readiness,
+            "mood": mood,
+            "suggested_colors": suggested_colors,
+            "suggested_sprite_grid": suggested_grid,
+            "flat": edge_density < 0.02,
+        },
         "tokens": tokens,
     }
 

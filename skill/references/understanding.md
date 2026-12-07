@@ -1,83 +1,65 @@
-# Understanding references
+# Reference → pixel avatar
 
-Goal: turn pixels into decisions before drawing. Never open a drawing tool first.
-
-## 1. Run the analyser
+## 1. Analyse
 
 ```bash
 python3 scripts/style_analyze.py ref.png --colors 8 --json brief.json --preview palette.png
-python3 scripts/style_analyze.py existing.svg --json brief.json
 ```
 
-`brief.json` contains:
+Read from `brief.json`:
 
-| Field | Use |
-| --- | --- |
-| `palette[]` (`hex`, `share`, `h/s/v`) | choose body, hair, accent, background roles |
-| `background` | stage colour for the card or illustration |
-| `stats.edge_density` | high → detailed/photo, low → flat/vector-friendly |
-| `stats.symmetry_mask` | > 0.85 → front-facing mascot suits the style |
-| `grid.pitch_px` | non-null → the image is pixel art; reuse its cell size |
-| `assessment.style` | first recommendation (pixel / flat / line / photo) |
-| `tokens` | ready-to-use `primary`/`secondary`/`accent` |
+- `palette[]` — candidate body, hair, shade and accent colours (with HSV).
+- `grid.pitch_px` — non-null means the source is already pixel art; reuse its cell.
+- `assessment.pixel_readiness` — native grid, flat source, or needs reduction.
+- `assessment.suggested_colors` / `suggested_sprite_grid` — starting values.
+- `tokens` — background, primary, secondary, accent.
 
-## 2. Read the image like a designer
-
-Write down, in this order — it is the order that decides the drawing:
-
-1. **Silhouette** — what shape reads at 32 px? (round head + body, tall antenna, wide base…)
-2. **Framing** — bust, three-quarter, full body, icon/mark. Crop tight; the silhouette must touch
-   the visual centre, not the canvas edge.
-3. **Proportion** — head-to-body ratio, ear/antenna height, shoulder width. Express as fractions
-   of the canvas; these become coordinates.
-4. **Palette** — pick 2–4 dominant colours + 1 accent from `palette[]`, then assign roles.
-5. **Values** — where is the light? One key light, one highlight band, one shadow band.
-6. **Features** — eyes (shape, spacing, highlight), mouth, blush, hairline, costume marks.
-7. **Line language** — none (flat), thin uniform (line), tapered (anime), pixel grid.
-8. **Texture/effects** — glow, bloom, grain, stripes, halftone.
-
-## 3. Multi-reference synthesis
-
-When given several images:
-
-- Analyse each separately; keep a table of `palette`, `style`, `silhouette` notes.
-- Choose **one** base for anatomy/proportion (usually the clearest front view).
-- Take colour from the second, costume/accessory from the third, lighting from the fourth.
-- Do not average palettes — pick roles per reference; averaging produces mud.
-- Record the decision in the brief: `"base": "ref1", "palette_from": "ref2", ...`.
-
-## 4. Map to a drawing plan
+## 2. Reduce to a sprite brief
 
 ```
-canvas 1080×1080
-stage      ← background + halo/orb
-subject    ← body → head → hair-back → face → hair-front → features
-accents    ← spark, rim light, badge
+subject:      what the character is (species, role, vibe)
+framing:      face / bust / icon
+silhouette:   width and height in cells, top and side breaks (ears, plugs, base)
+palette:      keyline, 3 body tones, 1 eye/accent, blush
+face idiom:   visor or open face; eye shape; mouth
+distinctive:  one feature that must survive at 96 px (antenna, plug, visor slit)
 ```
 
-Convert proportions to coordinates and keep them on a 6 px or 12 px grid; that is what makes
-the result editable later.
-
-## 5. Check before drawing
-
-- Palette has enough contrast? (body vs background ≥ 25 ΔRGB)
-- Silhouette distinguishable from the other avatars in the set?
-- Any feature that must survive at 24 px? If yes, enlarge it now, not later.
-
-## Output contract
-
-A brief that another agent can execute without seeing the image:
+Write it as JSON so the renderer or another agent can execute it without the image:
 
 ```json
 {
-  "subject": "blonde character resting on folded arms",
-  "style": "flat",
-  "canvas": [1080, 1080],
-  "palette": {"background": "#171C24", "hair": "#E7CB9C", "skin": "#F8E4D4",
-               "accent": "#4E7F57", "costume": ["#5A7FA8", "#F0EBDC"]},
-  "silhouette": "round head 0.38 W, bob hair to shoulders, trapezoid torso",
-  "features": ["large green eyes", "small smile", "blush", "striped sweater"],
-  "motion": ["blink", "float"],
-  "risks": ["thin stripes vanish under 96 px"]
+  "subject": "pink cat-bot",
+  "grid": [16, 12],
+  "palette": {"body": "#F27FC2", "light": "#F7ABD7", "shade": "#B66B84",
+               "eye": "#9FE8FA", "keyline": "#09090F"},
+  "silhouette": "wide head, 3-cell ears, coral side plugs",
+  "face": "visor band with one slit",
+  "risk": "thin antenna disappears at 96 px"
 }
 ```
+
+## 3. Photo → grid
+
+1. Pick the grid: 16 cells wide is the house standard; 12 for icons.
+2. Downscale with area averaging, then quantise to 8–12 colours (`vectorize.py`).
+3. Simplify: delete orphan cells, straighten diagonals into 1:1 / 2:1 steps.
+4. Rebuild the keyline as a closed 1-cell outline.
+5. Keep the light from the photo as one highlight row; drop texture.
+
+`frame_to_sprite.py` does steps 1–2 for already-rendered pixel frames; for photos use
+`vectorize.py --grid 16 --colors 10` and clean the matrix by hand.
+
+## 4. Multi-reference
+
+- One reference defines the silhouette.
+- A second supplies palette roles (body / hair / accent).
+- A third supplies one costume marker (plug, badge, stripe).
+- Never average palettes; assign roles.
+
+## 5. Before drawing
+
+- Does the silhouette read at 32 px?
+- Is there one accent, used at most twice?
+- Does the eye colour have enough contrast against the body?
+- Is every feature expressible as whole cells?

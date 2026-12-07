@@ -24,15 +24,10 @@ import urllib.request
 from pathlib import Path
 
 STYLE_PROMPTS = {
-    "pixel": "crisp 16-bit pixel art, limited palette, hard edges, no anti-aliasing, centred mascot",
-    "flat": "flat vector illustration, bold shapes, no gradients, editorial palette, clean silhouette",
-    "line": "single-weight monoline illustration, generous whitespace, no fill, rounded caps",
-    "anime": "anime portrait, clean line art, cel shading, expressive eyes, soft rim light",
-    "geometric": "geometric abstraction, circles and arcs, strict grid, two accent colours",
-    "mascot": "friendly robot mascot, rounded volumes, glowing visor, soft studio lighting",
-    "logo": "logo mark, single glyph, balanced negative space, works at 24 px, no text",
-    "gemini": "Gemini-style assistant avatar, luminous gradient orb, soft bloom, dark stage",
+    "pixel": "16-bit pixel art mascot avatar, chunky square pixels, 12-colour palette, "
+             "dark stage, neon rim light, hard edges, no anti-aliasing, centred",
 }
+STYLE_DEFAULT = "pixel"
 
 NEGATIVE = ("text, watermark, signature, extra limbs, blurry, jpeg artifacts, "
             "cluttered background, low contrast, distorted face, duplicated features")
@@ -63,7 +58,7 @@ def detect() -> dict:
 
 
 def build_prompt(subject: str, style: str, analysis: dict | None, size: str) -> dict:
-    style_text = STYLE_PROMPTS.get(style, STYLE_PROMPTS["flat"])
+    style_text = STYLE_PROMPTS.get(style, STYLE_PROMPTS[STYLE_DEFAULT])
     palette = ""
     if analysis:
         pal = analysis.get("palette") or []
@@ -124,7 +119,7 @@ def main() -> None:
 
     p = sub.add_parser("prompt")
     p.add_argument("--subject", required=True)
-    p.add_argument("--style", default="flat", choices=sorted(STYLE_PROMPTS))
+    p.add_argument("--style", default=STYLE_DEFAULT, choices=sorted(STYLE_PROMPTS))
     p.add_argument("--analysis", default="")
     p.add_argument("--size", default="1024x1024")
     p.add_argument("--out", default="")

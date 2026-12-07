@@ -50,6 +50,6 @@ Report animation as *verified* only when step 2 ran; otherwise say "declared, no
 | Context | Recommendation |
 | --- | --- |
 | Agent workbench / chat avatar | `blink`, 96 px asset, no JS |
-| Marketing hero | `combo` + gradient bloom, 1080 px |
+| Profile card | `blink` + `breathe`, 512 px |
 | Mobile app | export PNG spritesheet or Lottie; SVG animation cost is fine for static loads |
-| Logo | `draw` on first paint only, then stop (`forwards`, finite iterations) |
+| Pixel set | `blink` at 96 px, no JS |

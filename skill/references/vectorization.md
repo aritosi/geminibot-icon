@@ -1,60 +1,31 @@
-# Bitmap → SVG
+# Bitmap → pixel SVG
 
-Two engines, picked by the source:
-
-| Source | Mode | Why |
-| --- | --- | --- |
-| pixel art, sprites, screenshots of pixel cards | `--mode pixel` | rects on the real grid, zero smearing |
-| flat art, logos, illustrations | `--mode trace --preset logo/art` | true spline/polygon paths |
-| portraits, semi-detailed art | `--mode trace --preset portrait` | colour regions with corner detail |
-| photos | `--mode trace --preset portrait --colors 16-24` | posterised, then hand-clean |
+One engine: quantise → snap to grid → run-length rects. Same construction as the card renderer.
 
 ```bash
-python3 scripts/vectorize.py art.png --out art.svg --mode trace --preset portrait --colors 14 \
-  --json vec.json
-python3 scripts/svg_optimize.py art.svg --out art.min.svg
-python3 scripts/svg_lint.py art.min.svg --strict
-python3 scripts/qa_check.py art.min.svg --reference art.png --strict
+python3 scripts/vectorize.py photo.png --out sprite.svg --grid 16 --colors 10
+python3 scripts/vectorize.py card.png  --out copy.svg   --colors 12 --grid 0
+python3 scripts/svg_lint.py sprite.svg --strict
 ```
 
-## What the script guarantees
+- `--grid 16` downsamples the image to 16 cells across (area averaging) and keeps hard edges.
+- `--grid 0` keeps source pixels — use for rendered pixel frames.
+- `--colors 8–12` matches the house palette range; fewer colours read better at small sizes.
+- Transparent pixels are dropped; `--background keep` paints the border colour first.
+- Output groups shapes by colour (`<g id="c-xxxxxx">`), preserves z-order and validates XML.
 
-- `trace` groups paths into `<g id="layer…" fill="…">` layers **preserving z-order**;
-  `pixel` emits run-length rects grouped by colour with `crispEdges`.
-- `viewBox` is preserved/derived; `<title>` is injected.
-- Output is XML-validated before writing; failure exits non-zero.
-- No raster is embedded and no external reference is added.
+## Cleanup pass (do by eye)
 
-## Cleaning traced output (do this by eye)
+1. Render at 96 px; delete orphan cells and melted diagonals.
+2. Rebuild the keyline as a closed 1-cell outline.
+3. Reduce to one accent; recompute shade colours as hue shifts.
+4. Re-render the card through `pixel_avatar_svg.py` once the matrix is clean.
 
-1. Re-render at 512 and 96 px. Trace artefacts (speckles, melted corners) show at 96 px.
-2. Delete groups < 0.2 % of the area (background noise) or re-trace with higher `filter_speckle`.
-3. Flatten near-identical colours: 14 → 9 colours usually looks *better*.
-4. Re-draw the face and text by hand — tracing turns eyes and letters into mud.
-5. Re-establish named layers (`stage`, `subject`, `features`) after cleaning.
+## Budget
 
-## Choosing colours
+`nodes ≤ 2 000`, bytes ≤ 250 kB. Otherwise lower `--colors` or `--grid`.
 
-- Start at 12–16; reduce until the silhouette survives.
-- Keep the darkest colour for the keyline, not for shadows.
-- For pixel sources, sample exact colours instead of tracing (`--mode pixel --colors 8-12`).
+## When not to vectorise
 
-## Background
-
-`trace` keeps whatever was in the bitmap, including the stage. To get transparency:
-1. `--mode pixel` (drops transparent pixels by definition), or
-2. remove the background path from the SVG, or
-3. prepare a transparent PNG first (cutout) and trace that.
-
-`--background keep` only affects `pixel` mode.
-
-## When not to trace
-
-- Text, UI, icons with sharp geometry → author them directly; tracing adds hundreds of nodes.
-- Anything that must stay editable by a designer → redraw; traces have anonymous nodes.
-- Pixel art with a known grid → `pixel` mode and the sprite pipeline.
-
-## Budget after tracing
-
-If `vec.json` reports `nodes > 2000` or bytes > 250 kB: re-trace with fewer colours, larger
-`filter_speckle`, or `--mode polygon` (fewer, straighter segments). Then run `svg_optimize.py`.
+Text and UI chrome: author them directly. Photos of faces: simplify to 16 cells first, then
+draw the matrix by hand — tracing detail is lost at this grid anyway.

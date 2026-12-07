@@ -28,8 +28,8 @@ class ImageGenTests(unittest.TestCase):
         import image_gen
         analysis = {"file": "ref.png", "background": "#101418",
                     "palette": [{"hex": "#E7CB9C"}, {"hex": "#4E7F57"}]}
-        prompt = image_gen.build_prompt("blonde character portrait", "flat", analysis, "1024x1024")
-        self.assertIn("flat vector illustration", prompt["prompt"])
+        prompt = image_gen.build_prompt("pink cat-bot mascot", "pixel", analysis, "1024x1024")
+        self.assertIn("pixel art", prompt["prompt"])
         self.assertIn("#E7CB9C", prompt["prompt"])
         self.assertIn("watermark", prompt["negative_prompt"])
         self.assertEqual(prompt["size"], "1024x1024")

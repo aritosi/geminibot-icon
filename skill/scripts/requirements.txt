@@ -1,6 +1,4 @@
 numpy>=1.24
 Pillow>=9.0
-# bitmap -> vector tracing (optional but recommended)
-vtracer>=0.6
-# bundles a static ffmpeg when none is on PATH (video keyframe extraction)
+# optional: static ffmpeg for video keyframe extraction
 imageio-ffmpeg>=0.4
