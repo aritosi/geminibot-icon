@@ -1,0 +1,48 @@
+{
+  "name": "Zunk",
+  "grid": {
+    "cols": 19,
+    "rows": 10
+  },
+  "palette": {
+    "A": "#050508",
+    "B": "#09090f",
+    "C": "#17060e",
+    "D": "#10111a",
+    "E": "#2c0817",
+    "H": "#580b28",
+    "I": "#49a265",
+    "J": "#914bda",
+    "K": "#86e8a5",
+    "L": "#f6d27d"
+  },
+  "rows": [
+    ".....BBBBBBBB......",
+    "....BKKKKKKKIB.....",
+    "...BKKKKKKKKKIBD...",
+    ".BBJKDDDDDDDDIJBB..",
+    "BBJJKDDLDDLDDIJJB..",
+    "BBBJKDDLDLDLDIJBBB.",
+    "AAABKDLDLDLDDIBAAA.",
+    "ACEBKDDDDDDDDIBECA.",
+    "EEHBIIIIIIIIIIBHE..",
+    ".HHHBBBBBBBBBBHHH.."
+  ],
+  "source": {
+    "frame": "full_02.png",
+    "pitch": 63.82,
+    "origin": [
+      42,
+      43
+    ],
+    "box": [
+      7,
+      11,
+      19,
+      10
+    ]
+  },
+  "index": 101,
+  "total": 200,
+  "mood": "ember"
+}

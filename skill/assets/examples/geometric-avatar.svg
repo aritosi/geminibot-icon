@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Geometric abstract avatar">
+  <title>Geometric avatar — Sora</title>
+  <defs>
+    <clipPath id="head">
+      <circle cx="540" cy="432" r="206"/>
+    </clipPath>
+    <clipPath id="torso">
+      <path d="M300 1080 L300 858 C300 772 402 700 540 700 C678 700 780 772 780 858 L780 1080 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="stage">
+    <rect width="1080" height="1080" fill="#12161D"/>
+    <circle cx="540" cy="470" r="392" fill="none" stroke="#242B36" stroke-width="2"/>
+    <circle cx="540" cy="470" r="330" fill="none" stroke="#1E2530" stroke-width="2"/>
+  </g>
+
+  <g id="subject">
+    <!-- torso -->
+    <g id="body">
+      <path d="M300 1080 L300 858 C300 772 402 700 540 700 C678 700 780 772 780 858 L780 1080 Z" fill="#4E719B"/>
+      <g clip-path="url(#torso)">
+        <rect x="330" y="700" width="40" height="380" fill="#EFEAD9" opacity="0.92"/>
+        <rect x="410" y="700" width="40" height="380" fill="#EFEAD9" opacity="0.92"/>
+        <rect x="490" y="700" width="40" height="380" fill="#EFEAD9" opacity="0.92"/>
+        <rect x="570" y="700" width="40" height="380" fill="#EFEAD9" opacity="0.92"/>
+        <rect x="650" y="700" width="40" height="380" fill="#EFEAD9" opacity="0.92"/>
+        <rect x="730" y="700" width="40" height="380" fill="#EFEAD9" opacity="0.92"/>
+      </g>
+      <path d="M300 858 C300 772 402 700 540 700 C678 700 780 772 780 858" fill="none" stroke="#6F94BD" stroke-width="6"/>
+    </g>
+
+    <!-- head -->
+    <circle cx="540" cy="432" r="206" fill="#F7E7D6"/>
+    <g clip-path="url(#head)">
+      <!-- hair mass with scalloped fringe -->
+      <path d="M334 432 A206 206 0 0 1 746 432 L746 356
+               C722 362 704 374 694 396
+               C680 374 654 364 630 370
+               C612 350 582 342 560 352
+               C540 336 512 338 496 352
+               C470 352 448 366 438 390
+               C418 390 396 404 388 420 Z" fill="#E7CB9C"/>
+      <path d="M392 356 C420 300 470 268 540 268 C610 268 662 300 688 356 C650 322 596 306 540 306 C484 306 430 322 392 356 Z" fill="#F2DDB2" opacity="0.85"/>
+      <!-- face marks -->
+      <circle cx="470" cy="470" r="26" fill="#4E7F57"/>
+      <circle cx="610" cy="470" r="26" fill="#4E7F57"/>
+      <circle cx="470" cy="470" r="10" fill="#1E2B22"/>
+      <circle cx="610" cy="470" r="10" fill="#1E2B22"/>
+      <rect x="460" y="458" width="10" height="10" fill="#F2FFF6"/>
+      <rect x="600" y="458" width="10" height="10" fill="#F2FFF6"/>
+      <rect x="514" y="524" width="52" height="10" rx="5" fill="#B4705F"/>
+      <circle cx="418" cy="524" r="14" fill="#E7A79B" opacity="0.6"/>
+      <circle cx="662" cy="524" r="14" fill="#E7A79B" opacity="0.6"/>
+    </g>
+    <circle cx="540" cy="432" r="206" fill="none" stroke="#2A2118" stroke-width="8"/>
+
+    <!-- neck -->
+    <rect x="500" y="620" width="80" height="96" fill="#E9C7B4"/>
+    <path d="M500 716 L580 716" stroke="#D9B49F" stroke-width="6"/>
+  </g>
+
+  <g id="accent">
+    <path d="M812 300 L820 322 L842 330 L820 338 L812 360 L804 338 L782 330 L804 322 Z" fill="#F8D37E"/>
+  </g>
+</svg>

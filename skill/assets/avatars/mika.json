@@ -1,0 +1,36 @@
+{
+  "name": "Mika",
+  "index": 7,
+  "total": 200,
+  "mood": "aura",
+  "grid": {
+    "cols": 16,
+    "rows": 12
+  },
+  "palette": {
+    "K": "#09090F",
+    "B": "#7BE0A8",
+    "L": "#C8FFD9",
+    "S": "#3E9C6B",
+    "A": "#A46BE0",
+    "Y": "#F6D27D",
+    "W": "#F5FBF7"
+  },
+  "rows": [
+    "....K......K....",
+    "...KAA....AAK...",
+    "..KKBBKKKKBBKK..",
+    "..KBLLLLLLLLBK..",
+    ".KBBBBBBBBBBBBK.",
+    ".KBKKBBBBBBKKBK.",
+    ".KBKYKBBBBKYKBK.",
+    ".KBBBBBBBBBBBBK.",
+    ".KBBKKKKKKKKBBK.",
+    ".KBBKWKKKKWKBK..",
+    "..KBBBBBBBBBBK..",
+    "...KKSSSSSSKK..."
+  ],
+  "credit": {
+    "handle": "@testingcatalog"
+  }
+}

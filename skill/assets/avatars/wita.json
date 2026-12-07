@@ -1,0 +1,52 @@
+{
+  "name": "Wita",
+  "grid": {
+    "cols": 19,
+    "rows": 14
+  },
+  "palette": {
+    "A": "#040507",
+    "B": "#08090c",
+    "C": "#09090f",
+    "D": "#18060e",
+    "E": "#320a19",
+    "H": "#9a688f",
+    "I": "#f27fc2",
+    "J": "#f281c3",
+    "K": "#f7b0cb",
+    "L": "#fdfdfd"
+  },
+  "rows": [
+    "...CCCCCCCCCCCC....",
+    "..CHHHHHHHHHHHHC...",
+    "..CHKHCCCCCCKHHC...",
+    "...CKIHCCCCKIHC....",
+    "...CKIIIIIIIIHC....",
+    "...CKIIIIIIIIHC....",
+    "..CLKIIICCIIIHLC...",
+    "..CLKIICKKCIIHLC...",
+    ".CCLKIIICCJIIHLCC..",
+    "CCCLKIICICICIHLCCC.",
+    "BBBCKICICICIIHCBBB.",
+    "AAACKIIIIIIIIHCAAA.",
+    "ADECKIIIIIIIIHCEDA.",
+    "EEECHHHHHHHHHHCEEE."
+  ],
+  "source": {
+    "frame": "t3.2.png",
+    "pitch": 63.82,
+    "origin": [
+      27,
+      43
+    ],
+    "box": [
+      7,
+      6,
+      19,
+      14
+    ]
+  },
+  "index": 23,
+  "total": 200,
+  "mood": "ember"
+}

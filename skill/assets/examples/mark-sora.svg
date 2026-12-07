@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Sora logo mark">
+  <title>Sora — logo mark</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6FA8FF"/>
+      <stop offset="0.55" stop-color="#9B72FF"/>
+      <stop offset="1" stop-color="#FF7AC8"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EAF2FF"/>
+      <stop offset="1" stop-color="#BFD3F2"/>
+    </linearGradient>
+  </defs>
+
+  <g id="stage">
+    <rect width="1080" height="1080" fill="#0F131B"/>
+  </g>
+
+  <g id="mark" transform="translate(540 480)">
+    <circle r="238" fill="none" stroke="url(#ring)" stroke-width="10" opacity="0.9"/>
+    <circle r="212" fill="none" stroke="#243044" stroke-width="2"/>
+    <path d="M-96 -70 C-96 -128 -46 -160 10 -160 C66 -160 108 -130 116 -84 C120 -48 96 -26 52 -18 L-18 -6 C-58 2 -78 22 -78 56 C-78 102 -34 128 16 128 C70 128 112 98 118 54"
+          fill="none" stroke="url(#ink)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M62 -128 L74 -96 L106 -84 L74 -72 L62 -40 L50 -72 L18 -84 L50 -96 Z" fill="url(#ring)"/>
+  </g>
+
+  <g id="wordmark">
+    <text x="540" y="812" text-anchor="middle" fill="#EAF2FF"
+          font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="74"
+          font-weight="700" letter-spacing="18">SORA</text>
+    <text x="540" y="862" text-anchor="middle" fill="#7E8AA0"
+          font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24"
+          font-weight="500" letter-spacing="6">VISUAL SYSTEMS</text>
+  </g>
+</svg>

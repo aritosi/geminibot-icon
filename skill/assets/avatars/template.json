@@ -1,0 +1,34 @@
+{
+  "name": "NewBot",
+  "index": 1,
+  "total": 200,
+  "mood": "ember",
+  "grid": {
+    "cols": 16,
+    "rows": 12
+  },
+  "palette": {
+    "K": "#09090F",
+    "B": "#F27FC2",
+    "L": "#F7ABD7",
+    "S": "#B66B84",
+    "A": "#A46BE0",
+    "Y": "#9FE8FA",
+    "W": "#F5FBF7"
+  },
+  "rows": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "_notes": "Fill rows with palette letters; '.' is transparent. Mirror around the 7.5 axis. K = keyline, B = base, L = highlight, S = shade, A = accent, Y = eye glow, W = teeth/rim."
+}

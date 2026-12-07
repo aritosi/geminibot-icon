@@ -1,0 +1,49 @@
+{
+  "name": "Sapa",
+  "grid": {
+    "cols": 19,
+    "rows": 12
+  },
+  "palette": {
+    "A": "#040508",
+    "B": "#07090c",
+    "C": "#0a0a10",
+    "D": "#170f2c",
+    "H": "#2e2f34",
+    "I": "#ee458c",
+    "J": "#b2a769",
+    "K": "#e0cda5",
+    "L": "#fdfdfd"
+  },
+  "rows": [
+    "......C....C.......",
+    ".....CJC..CJC......",
+    ".....CJCCCCJC......",
+    ".....CKKKKKJC......",
+    ".....BKKKKKJC......",
+    "...HCKKKKKKKJCH....",
+    "...CCIKIKKIKIBB....",
+    ".CCJKIIIKKIIIJKCC..",
+    "CCCCKKIKKKKIKJCCC..",
+    "BBBCKKKKKKKKKJCBBB.",
+    "AABCKKBLCLCLKJCAAA.",
+    "CDDCKKKKKKKKKJCDCA."
+  ],
+  "source": {
+    "frame": "t24.5.png",
+    "pitch": 63.82,
+    "origin": [
+      38,
+      47
+    ],
+    "box": [
+      7,
+      7,
+      19,
+      12
+    ]
+  },
+  "index": 193,
+  "total": 200,
+  "mood": "aurora"
+}

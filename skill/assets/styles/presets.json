@@ -1,0 +1,92 @@
+{
+  "pixel": {
+    "summary": "Chunky nearest-neighbour pixels, 1-cell keyline, 3-tone material ramp, neon aura disc.",
+    "grid": 33,
+    "stroke": 0,
+    "palette": ["#09090F", "#F27FC2", "#F7ABD7", "#B66B84", "#F8E4D4", "#4E7F57"],
+    "effects": ["aura disc", "bloom", "vignette"],
+    "motion": ["blink", "float"],
+    "prompt": "16-bit pixel art mascot, hard pixel edges, limited palette, dark stage, neon rim light",
+    "example": "assets/examples/femi.svg"
+  },
+  "flat": {
+    "summary": "Flat vector shapes, bold silhouette, one light source, no texture.",
+    "grid": 0,
+    "stroke": 0,
+    "palette": ["#5A7FA8", "#EFEAD9", "#E7CB9C", "#F8E4D4", "#4E7F57", "#232833"],
+    "effects": ["soft radial stage", "single rim highlight"],
+    "motion": ["blink", "breathe"],
+    "prompt": "flat vector illustration, bold shapes, editorial palette, clean silhouette, no gradients",
+    "example": "assets/examples/flat-portrait.svg"
+  },
+  "line": {
+    "summary": "Single-weight monoline, no fill, generous negative space.",
+    "grid": 0,
+    "stroke": 7,
+    "palette": ["#E9EFF8", "#F8D37E", "#12161D"],
+    "effects": ["halo ring", "one accent spark"],
+    "motion": ["draw"],
+    "prompt": "single-weight monoline portrait, no fill, rounded caps, generous whitespace",
+    "example": "assets/examples/line-portrait.svg"
+  },
+  "anime": {
+    "summary": "Cel-shaded anime portrait: thin dark line art, 2-step shadow, large eyes with catchlights.",
+    "grid": 0,
+    "stroke": 4,
+    "palette": ["#2A2118", "#F8E4D4", "#E7CB9C", "#4E7F57", "#E7A79B", "#5A7FA8"],
+    "effects": ["rim light", "eye catchlight", "soft blush"],
+    "motion": ["blink", "expression"],
+    "prompt": "anime portrait, clean line art, cel shading, large expressive eyes, soft rim light, plain background",
+    "example": "assets/examples/flat-portrait.svg (base anatomy; swap shadow strategy for cel steps)"
+  },
+  "geometric": {
+    "summary": "Avatar built from circles, arcs and rectangles on a strict grid; 2 accents max.",
+    "grid": 60,
+    "stroke": 8,
+    "palette": ["#4E719B", "#E7CB9C", "#F7E7D6", "#4E7F57", "#F8D37E", "#12161D"],
+    "effects": ["concentric guide rings", "spark accent"],
+    "motion": ["float", "loader"],
+    "prompt": "geometric abstract avatar, circles and arcs, strict grid, two accent colours",
+    "example": "assets/examples/geometric-avatar.svg"
+  },
+  "mascot": {
+    "summary": "Rounded 3D-lit mascot, glowing visor eyes, floating with a baked shadow.",
+    "grid": 0,
+    "stroke": 4,
+    "palette": ["#F4F8FF", "#DCE6F5", "#8FE7FF", "#6FA8FF", "#9B72FF", "#FF7AC8"],
+    "effects": ["gradient shell", "bloom", "orb backdrop"],
+    "motion": ["float", "blink", "hover"],
+    "prompt": "friendly robot mascot, rounded volumes, glowing visor, soft studio light, dark stage",
+    "example": "assets/examples/bot-mascot.svg"
+  },
+  "logo": {
+    "summary": "Single mark, flat fills, geometric construction, works at 24 px.",
+    "grid": 0,
+    "stroke": 0,
+    "palette": ["#EAF2FF", "#6FA8FF", "#9B72FF", "#FF7AC8", "#0F131B"],
+    "effects": ["gradient ring", "one spark"],
+    "motion": ["draw", "loader"],
+    "prompt": "logo mark, single glyph, balanced negative space, works at small sizes, no text",
+    "example": "assets/examples/mark-sora.svg"
+  },
+  "robot": {
+    "summary": "Hard-surface bot: panels, seams, antenna, visor, indicator lights.",
+    "grid": 0,
+    "stroke": 3,
+    "palette": ["#DCE6F5", "#8FA3BD", "#1B2430", "#8FE7FF", "#FF7AC8"],
+    "effects": ["panel inset", "light bloom", "contact shadow"],
+    "motion": ["loader", "blink", "hover"],
+    "prompt": "hard-surface robot character, panel seams, glowing indicators, three-quarter view",
+    "example": "assets/examples/bot-mascot.svg (soft-shell variant)"
+  },
+  "gemini": {
+    "summary": "Assistant avatar: luminous gradient orb, dark stage, restrained bloom, one spark.",
+    "grid": 0,
+    "stroke": 0,
+    "palette": ["#6FA8FF", "#9B72FF", "#FF7AC8", "#8FE7FF", "#0D1119"],
+    "effects": ["multi-stop radial gradient", "bloom", "vignette"],
+    "motion": ["breathe", "float", "hover"],
+    "prompt": "Gemini-style assistant avatar, luminous gradient orb, soft bloom, dark stage, minimal",
+    "example": "assets/examples/bot-mascot.svg"
+  }
+}

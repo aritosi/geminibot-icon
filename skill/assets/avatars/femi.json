@@ -1,0 +1,47 @@
+{
+  "name": "Femi",
+  "grid": {
+    "cols": 20,
+    "rows": 12
+  },
+  "palette": {
+    "A": "#040508",
+    "B": "#09090f",
+    "C": "#11121a",
+    "I": "#ba7181",
+    "J": "#f27fc1",
+    "K": "#f7abd7",
+    "L": "#9febfa"
+  },
+  "rows": [
+    "....................",
+    ".............B......",
+    "...........BBLB.....",
+    "..........BIIB......",
+    "......BBBBBIBB......",
+    ".....BKKKKKKKIB.....",
+    "...BBKJJJJJJJJIBB...",
+    "..BIKJJJJJJJJJJIIB..",
+    "..IIKJCCCCILLCJIII..",
+    ".BBIKJJJJJJJJJJIIBC.",
+    ".BBBKJJJJJJBJJJIBBB.",
+    ".AAABKIJBBBJJIIBAAA."
+  ],
+  "source": {
+    "frame": "t6.0.png",
+    "pitch": 63.82,
+    "origin": [
+      34,
+      45
+    ],
+    "box": [
+      6,
+      6,
+      20,
+      12
+    ]
+  },
+  "index": 45,
+  "total": 200,
+  "mood": "ice"
+}

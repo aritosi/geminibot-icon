@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Friendly robot mascot with a glowing visor">
+  <title>Bot mascot — Gemini style</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#1D2433"/>
+      <stop offset="0.6" stop-color="#141A26"/>
+      <stop offset="1" stop-color="#0D1119"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6FA8FF" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#8B6BFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FF7AC8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#F4F8FF"/>
+      <stop offset="0.55" stop-color="#DCE6F5"/>
+      <stop offset="1" stop-color="#B9C8DE"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B111C"/>
+      <stop offset="0.55" stop-color="#16233A"/>
+      <stop offset="1" stop-color="#0A101A"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6FA8FF"/>
+      <stop offset="0.5" stop-color="#9B72FF"/>
+      <stop offset="1" stop-color="#FF7AC8"/>
+    </linearGradient>
+    <filter id="glow" x="-120%" y="-120%" width="340%" height="340%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <g id="stage">
+    <rect width="1080" height="1080" fill="url(#bg)"/>
+    <circle cx="540" cy="470" r="360" fill="url(#orb)"/>
+  </g>
+
+  <g id="subject">
+    <!-- hover shadow -->
+    <ellipse cx="540" cy="772" rx="150" ry="20" fill="#04070C" opacity="0.5"/>
+
+    <!-- antenna -->
+    <rect x="534" y="300" width="12" height="86" rx="6" fill="#AFC0D8"/>
+    <circle cx="540" cy="286" r="26" fill="url(#beam)"/>
+    <circle cx="540" cy="286" r="44" fill="url(#beam)" opacity="0.35" filter="url(#glow)"/>
+
+    <!-- arms -->
+    <rect x="316" y="520" width="76" height="150" rx="38" fill="url(#shell)" transform="rotate(-14 368 595)"/>
+    <rect x="688" y="520" width="76" height="150" rx="38" fill="url(#shell)" transform="rotate(14 712 595)"/>
+
+    <!-- body -->
+    <rect x="394" y="368" width="292" height="330" rx="96" fill="url(#shell)"/>
+    <rect x="394" y="368" width="292" height="330" rx="96" fill="none" stroke="#9FB2CC" stroke-width="4"/>
+
+    <!-- visor -->
+    <rect x="432" y="438" width="216" height="118" rx="59" fill="url(#visor)"/>
+    <rect x="432" y="438" width="216" height="118" rx="59" fill="none" stroke="#3A4C66" stroke-width="4"/>
+    <circle cx="494" cy="497" r="22" fill="#8FE7FF"/>
+    <circle cx="586" cy="497" r="22" fill="#8FE7FF"/>
+    <circle cx="494" cy="497" r="38" fill="#8FE7FF" opacity="0.3" filter="url(#glow)"/>
+    <circle cx="586" cy="497" r="38" fill="#8FE7FF" opacity="0.3" filter="url(#glow)"/>
+    <circle cx="487" cy="489" r="6" fill="#FFFFFF"/>
+    <circle cx="579" cy="489" r="6" fill="#FFFFFF"/>
+
+    <!-- chest glyph -->
+    <path d="M540 596 L548 616 L568 624 L548 632 L540 652 L532 632 L512 624 L532 616 Z" fill="url(#beam)"/>
+    <circle cx="540" cy="624" r="26" fill="url(#beam)" opacity="0.25" filter="url(#glow)"/>
+
+    <!-- feet -->
+    <rect x="452" y="688" width="70" height="26" rx="13" fill="#C3D1E4"/>
+    <rect x="558" y="688" width="70" height="26" rx="13" fill="#C3D1E4"/>
+  </g>
+
+  <g id="accents">
+    <path d="M806 300 L814 322 L836 330 L814 338 L806 360 L798 338 L776 330 L798 322 Z" fill="#F8D37E"/>
+    <circle cx="286" cy="404" r="8" fill="#8FE7FF"/>
+    <circle cx="760" cy="438" r="6" fill="#FF7AC8" opacity="0.9"/>
+  </g>
+</svg>

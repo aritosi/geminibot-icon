@@ -1,0 +1,109 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1080,
+    "bg": "#1B2028",
+    "bg_center": "#232833",
+    "bg_edge": "#141821",
+    "vignette": 0.55
+  },
+  "type": {
+    "display": {
+      "family": "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "weight": 800,
+      "size": 119,
+      "tracking_em": -0.02,
+      "color": "#F2F5FB"
+    },
+    "index": {
+      "family": "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "weight": 500,
+      "size": 36,
+      "tracking_em": 0.055,
+      "color": "#A8ADB6"
+    },
+    "label": {
+      "family": "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "weight": 500,
+      "size": 30,
+      "tracking_em": 0.02,
+      "color": "#AEB6C0"
+    },
+    "caption": {
+      "family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "weight": 400,
+      "size": 28,
+      "tracking_em": 0.02,
+      "color": "#949AA5"
+    }
+  },
+  "layout": {
+    "pad": 68,
+    "hud_baseline": 78,
+    "display_baseline": 947,
+    "caption_baseline": 1016,
+    "aura_center": [
+      540,
+      546
+    ],
+    "aura_rx": 292,
+    "aura_ry": 232,
+    "sprite_cell": 33,
+    "sprite_bottom": 683,
+    "dot_radius": 5
+  },
+  "moods": {
+    "ember": {
+      "label": "Ember",
+      "dot": "#F8D37E",
+      "glow": "#C2452F",
+      "stops": [
+        "#08050A",
+        "#1C0512",
+        "#400A22",
+        "#84332A",
+        "#B56A3C"
+      ],
+      "rim": "#FFD3A0"
+    },
+    "ice": {
+      "label": "Ice",
+      "dot": "#A6F0FD",
+      "glow": "#2F6FB0",
+      "stops": [
+        "#05060B",
+        "#081026",
+        "#12204A",
+        "#2F5C86",
+        "#79BBD6"
+      ],
+      "rim": "#DFF7FF"
+    },
+    "aura": {
+      "label": "Aura",
+      "dot": "#B48CFF",
+      "glow": "#6B3FC4",
+      "stops": [
+        "#06050C",
+        "#120A26",
+        "#2A1450",
+        "#6B3FA8",
+        "#9F78E0"
+      ],
+      "rim": "#EAD8FF"
+    },
+    "aurora": {
+      "label": "Aurora",
+      "dot": "#88FECC",
+      "glow": "#2E8F7C",
+      "stops": [
+        "#04070B",
+        "#071A22",
+        "#12404A",
+        "#33858C",
+        "#64CDB4"
+      ],
+      "rim": "#E9FFF7"
+    }
+  }
+}
